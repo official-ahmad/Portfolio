@@ -6,8 +6,9 @@ import "./Navbar.css";
 const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
-  { href: "#skills", label: "Skills" },
+  // { href: "#skills", label: "Skills" },
   { href: "#certifications", label: "Certifications" },
+  { href: "#testimonials", label: "Testimonials" },
   { href: "#contact", label: "Contact" },
 ];
 
