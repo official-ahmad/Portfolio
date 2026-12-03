@@ -4,12 +4,20 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ProjectCard from "./components/ProjectCard";
 import Skills from "./components/Skills";
+import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import About from "./components/About";
 import Testimonials from "./components/Testimonials";
 import { FEATURED_PROJECTS } from "./data";
 
-const SECTIONS = ["about", "projects", "skills", "contact", "testimonials"];
+const SECTIONS = [
+  "about",
+  "projects",
+  "skills",
+  "certifications",
+  "contact",
+  "testimonials",
+];
 
 function App() {
   const [showTopBtn, setShowTopBtn] = useState(false);
@@ -160,6 +168,9 @@ function App() {
         </section>
         <div className="reveal">
           <Skills />
+        </div>
+        <div className="reveal">
+          <Certifications />
         </div>
         <div className="reveal">
           <Testimonials />

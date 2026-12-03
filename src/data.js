@@ -15,6 +15,21 @@ export const PROJECTS = [
     ],
   },
   {
+    title: "SkillHub",
+    desc: "A platform for connecting learners with skill development resources and courses.",
+    tags: ["React", "Node", "Express", "MongoDB"],
+    category: "Full Stack",
+    featured: true,
+    image: "/skillhub.png",
+    link: "https://auskillhub.tech/",
+    sourceLinks: [
+      {
+        label: "Frontend",
+        link: "https://github.com/official-ahmad/Skill-Hub",
+      },
+    ],
+  },
+  {
     title: "Student Management System",
     desc: "A student management app for organizing student records and academic performance.",
     tags: ["React", "Node", "Express", "MongoDB"],
