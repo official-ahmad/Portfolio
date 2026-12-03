@@ -1,0 +1,211 @@
+.navbar {
+  position: sticky;
+  z-index: 50;
+  top: 0;
+  background: rgba(0, 0, 0, 0.72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+.navbar-logo {
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  flex-shrink: 0;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+}
+
+.navbar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.navbar nav:not(.navbar-mobile) ul {
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.navbar nav:not(.navbar-mobile) a,
+.navbar-mobile a {
+  position: relative;
+  padding: 0.55rem 0.8rem;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  border-radius: 10px;
+  transition: color 300ms ease-in-out;
+}
+
+.navbar nav:not(.navbar-mobile) a::after,
+.navbar-mobile a::after {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.35rem;
+  left: 0.8rem;
+  height: 1px;
+  background: #fff;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease-in-out;
+}
+
+.navbar nav:not(.navbar-mobile) a:hover,
+.navbar nav:not(.navbar-mobile) a.navbar-link--active,
+.navbar-mobile a:hover,
+.navbar-mobile a.navbar-link--active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.navbar nav:not(.navbar-mobile) a:hover::after,
+.navbar nav:not(.navbar-mobile) a.navbar-link--active::after,
+.navbar-mobile a:hover::after,
+.navbar-mobile a.navbar-link--active::after {
+  transform: scaleX(1);
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.navbar-menu-toggle {
+  display: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition:
+    background 300ms ease-in-out,
+    border-color 300ms ease-in-out;
+}
+
+.navbar-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.navbar-hamburger {
+  display: flex;
+  width: 22px;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.navbar-hamburger span {
+  display: block;
+  height: 2px;
+  background: #fff;
+  border-radius: 2px;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.navbar-hamburger--open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.navbar-hamburger--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.navbar-hamburger--open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.navbar-mobile {
+  position: fixed;
+  z-index: 40;
+  inset: 64px 16px auto;
+  padding: 0.6rem;
+  background: rgba(7, 7, 8, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.navbar-mobile a {
+  display: block;
+  padding: 0.7rem;
+}
+
+:root.light .navbar {
+  background: rgba(250, 250, 250, 0.82);
+  border-bottom-color: rgba(24, 24, 27, 0.12);
+}
+
+:root.light .navbar-brand,
+:root.light .navbar nav:not(.navbar-mobile) a,
+:root.light .navbar-mobile a {
+  color: #18181b;
+}
+
+:root.light .navbar nav:not(.navbar-mobile) a::after,
+:root.light .navbar-mobile a::after {
+  background: #18181b;
+}
+
+:root.light .navbar-mobile {
+  background: rgba(250, 250, 250, 0.97);
+}
+
+:root.light .navbar-logo {
+  border-color: #18181b;
+}
+
+:root.light .navbar-menu-toggle {
+  color: #18181b;
+  background: rgba(24, 24, 27, 0.045);
+  border-color: rgba(24, 24, 27, 0.16);
+}
+
+:root.light .navbar-hamburger span {
+  background: #18181b;
+}
+
+@media (max-width: 760px) {
+  .navbar nav:not(.navbar-mobile) ul {
+    display: none;
+  }
+
+  .navbar-menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .navbar-mobile a {
+    padding: 0.8rem;
+  }
+
+  .navbar-mobile a::after {
+    bottom: 0.25rem;
+  }
+}

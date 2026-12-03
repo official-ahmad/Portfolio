@@ -11,17 +11,18 @@ import {
   SiGithub,
 } from "react-icons/si";
 import { TbBrandVscode } from "react-icons/tb";
+import "./Skills.css";
 
 const TECH = [
-  { icon: SiReact, name: "React", color: "#61DBFB" },
+  { icon: SiReact, name: "React", color: "#61DAFB" },
   { icon: SiHtml5, name: "HTML5", color: "#E34F26" },
   { icon: SiCss, name: "CSS3", color: "#1572B6" },
   { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E" },
-  { icon: SiNodedotjs, name: "Node.js", color: "#3C873A" },
-  { icon: SiExpress, name: "Express", color: "#aaaaaa" },
-  { icon: SiMongodb, name: "MongoDB", color: "#4DB33D" },
+  { icon: SiNodedotjs, name: "Node.js", color: "#5FA04E" },
+  { icon: SiExpress, name: "Express", color: "#E5E7EB" },
+  { icon: SiMongodb, name: "MongoDB", color: "#47A248" },
   { icon: SiGit, name: "Git", color: "#F05032" },
-  { icon: SiGithub, name: "GitHub", color: "#c9c9c9" },
+  { icon: SiGithub, name: "GitHub", color: "#FFFFFF" },
   { icon: TbBrandVscode, name: "VS Code", color: "#007ACC" },
 ];
 
@@ -33,12 +34,12 @@ const Skills = () => (
     </div>
     <div className="skills-marquee">
       <div className="skills-track">
-        {[...TECH, ...TECH].map(({ icon: Icon, name, color }, i) => (
-          <div className="skill-item" key={`${name}-${i}`} style={{ "--icon-color": color }}>
-            <div className="skill-icon-card">
-              <Icon size={40} color={color} />
+        {[...TECH, ...TECH].map(({ icon, name, color }, i) => (
+          <div className="skills-card" key={`${name}-${i}`} style={{ "--icon-color": color }}>
+            <div className="skills-logo">
+              {React.createElement(icon, { size: 36, color })}
             </div>
-            <span>{name}</span>
+            <span className="skills-name">{name}</span>
           </div>
         ))}
       </div>

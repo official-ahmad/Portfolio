@@ -1,11 +1,13 @@
 import React from "react";
+import { FaGithub } from "react-icons/fa6";
+import "./ProjectCard.css";
 
 const ProjectCard = ({ project }) => {
   if (!project) return null;
 
   return (
     <article
-      className="card reveal"
+      className="project-card reveal"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -19,7 +21,7 @@ const ProjectCard = ({ project }) => {
       }}
     >
       <div
-        className="thumb"
+        className="project-thumb"
         style={{
           overflow: "hidden",
           borderRadius: "12px",
@@ -46,7 +48,9 @@ const ProjectCard = ({ project }) => {
             }}
           />
         ) : (
-          <div style={{ fontSize: "3rem" }}>🚀</div>
+          <div className="project-image-fallback" aria-hidden="true">
+            <FaGithub size={44} />
+          </div>
         )}
       </div>
 
@@ -73,7 +77,7 @@ const ProjectCard = ({ project }) => {
       </div>
 
       <div
-        className="badges"
+        className="project-badges"
         style={{
           display: "flex",
           flexWrap: "wrap",
@@ -99,14 +103,27 @@ const ProjectCard = ({ project }) => {
           ))}
       </div>
 
-      <div style={{ marginTop: "auto", width: "100%" }}>
+      <div className="project-actions">
         <a
           href={project.link || "#"}
           target="_blank"
           rel="noopener noreferrer"
-          className="project-button"
+          className="action-button"
         >
           View Project
+        </a>
+        <a
+          href={
+            project.sourceLinks?.[0]?.link ??
+            "https://github.com/official-ahmad"
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+          className="project-github-link"
+          aria-label={`View ${project.title} source on GitHub`}
+          title="View source on GitHub"
+        >
+          <FaGithub aria-hidden="true" />
         </a>
       </div>
     </article>

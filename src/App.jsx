@@ -6,10 +6,10 @@ import ProjectCard from "./components/ProjectCard";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import About from "./components/About";
-import { PROJECTS } from "./data";
 import Testimonials from "./components/Testimonials";
+import { FEATURED_PROJECTS } from "./data";
 
-const SECTIONS = ["about", "projects", "skills", "contact"];
+const SECTIONS = ["about", "projects", "skills", "contact", "testimonials"];
 
 function App() {
   const [showTopBtn, setShowTopBtn] = useState(false);
@@ -37,7 +37,9 @@ function App() {
   }, [isLight]);
 
   const filteredProjects =
-    filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    filter === "All"
+      ? FEATURED_PROJECTS
+      : FEATURED_PROJECTS.filter((project) => project.category === filter);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -84,9 +86,9 @@ function App() {
   }, [filter]);
 
   return (
-    <div className={`app-wrapper ${loaded ? "loaded" : ""}`}>
+    <div className={`app-wrapper ${loaded ? "app-wrapper--loaded" : ""}`}>
       <div
-        className="scroll-progress-bar"
+        className="app-scroll-progress"
         style={{ width: `${scrollProgress}%` }}
       />
 
@@ -117,11 +119,11 @@ function App() {
               flexWrap: "wrap",
             }}
           >
-            {["All", "Full Stack", "Templates", "APIs"].map((cat) => (
+            {["All", "Full Stack", "APIs"].map((cat) => (
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`filter-btn ${filter === cat ? "active" : ""}`}
+                className="projects-filter-button"
                 style={{
                   padding: "0.6rem 1.2rem",
                   borderRadius: "50px",
@@ -138,7 +140,7 @@ function App() {
               </button>
             ))}
           </div>
-          <div className="grid cards">
+          <div className="projects-grid">
             {filteredProjects.length > 0 ? (
               filteredProjects.map((item, index) => (
                 <ProjectCard key={`${filter}-${index}`} project={item} />
@@ -155,12 +157,12 @@ function App() {
               </p>
             )}
           </div>
-          <div className="reveal">
-            <Testimonials />
-          </div>
         </section>
         <div className="reveal">
           <Skills />
+        </div>
+        <div className="reveal">
+          <Testimonials />
         </div>
 
         <div className="reveal">
@@ -170,18 +172,12 @@ function App() {
       {showTopBtn && (
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          className="top-btn"
+          className="app-top-button"
         >
           ↑
         </button>
       )}
-      <footer
-        style={{
-          textAlign: "center",
-          padding: "4rem 2rem",
-          color: "var(--muted)",
-        }}
-      >
+      <footer className="app-footer">
         © {new Date().getFullYear()} official-ahmad — Built with React
       </footer>
     </div>

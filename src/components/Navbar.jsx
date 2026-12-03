@@ -1,13 +1,13 @@
 import React, { useState } from "react";
 import ThemeSwitch from "./ThemeSwitch";
 import myPhoto from "../assets/image.png";
+import "./Navbar.css";
 
 const NAV_LINKS = [
   { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
-  { href: "#testimonials", label: "Testimonials" },
 ];
 
 const Navbar = ({ isLight, setIsLight, activeSection }) => {
@@ -16,10 +16,10 @@ const Navbar = ({ isLight, setIsLight, activeSection }) => {
   const handleLinkClick = () => setMobileOpen(false);
 
   return (
-    <header className="nav glass">
-      <div className="container nav-inner">
-        <div className="brand">
-          <div className="logo">
+    <header className="navbar">
+      <div className="container navbar-inner">
+        <div className="navbar-brand">
+          <div className="navbar-logo">
             <img src={myPhoto} alt="Ahmad Ali" />
           </div>
           <strong>Ahmad Ali</strong>
@@ -32,7 +32,9 @@ const Navbar = ({ isLight, setIsLight, activeSection }) => {
                 <a
                   href={link.href}
                   className={
-                    activeSection === link.href.slice(1) ? "active" : ""
+                    activeSection === link.href.slice(1)
+                      ? "navbar-link--active"
+                      : ""
                   }
                 >
                   {link.label}
@@ -42,15 +44,19 @@ const Navbar = ({ isLight, setIsLight, activeSection }) => {
           </ul>
         </nav>
 
-        <div className="nav-right">
+        <div className="navbar-right">
           <ThemeSwitch isLight={isLight} setIsLight={setIsLight} />
 
           <button
-            className="menu-toggle"
+            className="navbar-menu-toggle"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label="Toggle menu"
           >
-            <span className={`hamburger ${mobileOpen ? "open" : ""}`}>
+            <span
+              className={`navbar-hamburger ${
+                mobileOpen ? "navbar-hamburger--open" : ""
+              }`}
+            >
               <span />
               <span />
               <span />
@@ -60,12 +66,16 @@ const Navbar = ({ isLight, setIsLight, activeSection }) => {
       </div>
 
       {mobileOpen && (
-        <nav className="mobile-nav">
+        <nav className="navbar-mobile">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className={activeSection === link.href.slice(1) ? "active" : ""}
+              className={
+                activeSection === link.href.slice(1)
+                  ? "navbar-link--active"
+                  : ""
+              }
               onClick={handleLinkClick}
             >
               {link.label}

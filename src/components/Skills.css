@@ -1,0 +1,117 @@
+.skills-marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.skills-track {
+  display: flex;
+  width: max-content;
+  gap: 24px;
+  animation: skills-marquee-scroll 28s linear infinite;
+}
+
+.skills-track:hover {
+  animation-play-state: paused;
+}
+
+.skills-card {
+  display: flex;
+  width: 120px;
+  min-width: 120px;
+  height: 135px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  color: #fff;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  transition:
+    transform 300ms ease-in-out,
+    background 300ms ease-in-out,
+    border-color 300ms ease-in-out;
+}
+
+.skills-card:hover {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.02)
+  );
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-6px);
+}
+
+.skills-logo {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  transition:
+    border-color 300ms ease-in-out,
+    box-shadow 300ms ease-in-out,
+    background 300ms ease-in-out;
+}
+
+.skills-card:hover .skills-logo {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--icon-color);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--icon-color) 35%, transparent);
+}
+
+.skills-logo svg {
+  display: block;
+}
+
+.skills-name {
+  color: #e4e4e7;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+}
+
+:root.light .skills-card,
+:root.light .skills-name {
+  color: #27272a;
+}
+
+:root.light .skills-card {
+  background: rgba(24, 24, 27, 0.04);
+  border-color: rgba(24, 24, 27, 0.15);
+}
+
+@keyframes skills-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}

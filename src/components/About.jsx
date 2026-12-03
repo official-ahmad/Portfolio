@@ -25,11 +25,11 @@ const About = () => {
               color: "var(--text)",
             }}
           >
-            I’m <strong>Ahmad Ali</strong> a Certified Full-Stack Web Developer
-            with a focus on building scalable, responsive, and high-performance
-            web applications. I primarily work with modern technologies
-            including <strong>React, Node.js, Express, and MongoDB</strong>{" "}
-            delivering clean and efficient solutions.
+            I’m <strong>Ahmad Ali</strong>, a full-stack web developer focused
+            on building responsive web applications with{" "}
+            <strong>React, Node.js, Express, and MongoDB</strong>. My portfolio
+            includes rental management, student records, e-commerce, and REST
+            API projects.
           </p>
 
           <p
@@ -40,16 +40,15 @@ const About = () => {
               marginTop: "1rem",
             }}
           >
-            I emphasize clean, maintainable code and intuitive user experiences.
-            Driven by problem-solving, I continuously refine my skills by
-            exploring emerging technologies, modern frameworks, and UI/UX best
-            practices.
+            I enjoy solving practical problems and improving my skills through
+            hands-on projects, with a focus on clear interfaces and maintainable
+            code.
           </p>
         </div>
 
         <div className="about-details">
           <div
-            className="hero-card"
+            className="about-card"
             style={{
               padding: "1.5rem",
               marginBottom: "1.5rem",
@@ -85,7 +84,7 @@ const About = () => {
           </div>
 
           <div
-            className="hero-card"
+            className="about-card"
             style={{
               padding: "1.5rem",
               marginBottom: "1.5rem",
@@ -121,7 +120,7 @@ const About = () => {
           </div>
 
           <div
-            className="hero-card"
+            className="about-card"
             style={{
               padding: "1.5rem",
               marginBottom: "1.5rem",
@@ -157,7 +156,7 @@ const About = () => {
           </div>
 
           <div
-            className="hero-card"
+            className="about-card"
             style={{
               padding: "1.5rem",
               borderLeft: "4px solid #22c55e",

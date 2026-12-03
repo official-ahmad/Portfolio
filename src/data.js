@@ -1,48 +1,99 @@
 export const PROJECTS = [
   {
     title: "Rental Property Management",
-    desc: "A full-stack rental management system built to handle property listings and tenant records.",
+    desc: "A rental platform for publishing property listings and managing tenant records.",
     tags: ["React", "Node", "Express", "MongoDB"],
     category: "Full Stack",
+    featured: true,
     image: "/rentify.png",
     link: "https://www.rentify.software/",
+    sourceLinks: [
+      {
+        label: "Frontend",
+        link: "https://github.com/official-ahmad/Rental-Management-Front-End-",
+      },
+    ],
   },
   {
     title: "Student Management System",
-    desc: "A full-stack application for managing student records and academic performance.",
+    desc: "A student management app for organizing student records and academic performance.",
     tags: ["React", "Node", "Express", "MongoDB"],
     category: "Full Stack",
+    featured: true,
     image: "/student.png",
     link: "https://student-grading-front-end.vercel.app/",
+    sourceLinks: [
+      {
+        label: "Frontend",
+        link: "https://github.com/official-ahmad/Student-Grading-FrontEnd",
+      },
+      {
+        label: "Backend",
+        link: "https://github.com/official-ahmad/Student-Grading-BackEnd",
+      },
+    ],
   },
   {
     title: "Client Registration API",
-    desc: "A RESTful API for managing client registrations with validation and authentication.",
+    desc: "A REST API for client registration with request validation and authentication.",
     tags: ["Node", "Express", "MongoDB"],
-    category: "Full Stack",
+    category: "APIs",
+    featured: true,
     image: "/Client.png",
     link: "https://client-registry-services.vercel.app/",
+    sourceLinks: [
+      {
+        label: "Frontend",
+        link: "https://github.com/official-ahmad/Client-registry-FrontEnd",
+      },
+      {
+        label: "Backend",
+        link: "https://github.com/official-ahmad/Client-registry-BackEnd",
+      },
+    ],
   },
 
   {
-    title: "MERN E‑commerce Store",
-    desc: "A full-stack commerce engine that synchronizes real-time product data using asynchronous API fetching.",
+    title: "MERN E-commerce Store",
+    desc: "A MERN storefront that loads product data asynchronously from an API.",
     tags: ["React", "Node", "Express", "MongoDB"],
-    category: "APIs",
+    category: "Full Stack",
+    featured: true,
     image: "/daraz.png",
     link: "https://daraz-phi.vercel.app/",
+    sourceLinks: [
+      {
+        label: "Frontend",
+        link: "https://github.com/official-ahmad/Daraz",
+      },
+      {
+        label: "Backend",
+        link: "https://github.com/official-ahmad/Daraz-BackEnd",
+      },
+    ],
   },
 
   {
     title: "News API",
-    desc: "A RESTful News API that aggregates real-time headlines from multiple sources.",
+    desc: "A REST API that gathers news headlines from multiple sources.",
     tags: ["Node", "Express", "MongoDB"],
     category: "APIs",
+    featured: true,
     image: "/news.png",
     link: "https://news-api-gray.vercel.app/",
+    sourceLinks: [
+      {
+        label: "API",
+        link: "https://github.com/official-ahmad/News-API",
+      },
+      {
+        label: "Server",
+        link: "https://github.com/official-ahmad/News-Server",
+      },
+    ],
   },
   {
-    title: "VideoGrpah Template",
+    title: "VideoGraph Template",
     desc: "A sleek, dark-themed responsive portfolio built with modern CSS.",
     tags: ["HTML", "CSS", "JS"],
     category: "Templates",
@@ -75,3 +126,5 @@ export const PROJECTS = [
     link: "https://moto-bike-tracker-api.vercel.app/",
   },
 ];
+
+export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured);

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import myPhoto from "../assets/image.png";
-import "./hero.css";
+import "./Hero.css";
 
 const ROLES = [
   "Full‑Stack Developer",
@@ -25,9 +25,11 @@ const Hero = () => {
     }
 
     if (deleting && charIndex === 0) {
-      setDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % ROLES.length);
-      return;
+      const t = setTimeout(() => {
+        setDeleting(false);
+        setRoleIndex((prev) => (prev + 1) % ROLES.length);
+      }, 0);
+      return () => clearTimeout(t);
     }
 
     const t = setTimeout(() => {
@@ -37,55 +39,41 @@ const Hero = () => {
   }, [charIndex, deleting, roleIndex]);
 
   return (
-    <section className="hero">
+    <section className="hero-section">
       <div className="hero-copy">
-        <span className="tag">Hello! I'm Ahmad 👋</span>
+        {/* <span className="tag">Muhamad Ahmad</span> */}
         <h1>
-          <span className="typed-text">
+          <span className="hero-typed-text">
             {ROLES[roleIndex].substring(0, charIndex)}
           </span>
-          <span className="cursor">|</span>
+          <span className="hero-cursor">|</span>
           <br />
-          crafting clean, fast, and modern web apps.
+          <span className="hero-headline-copy">
+            crafting clean, fast, and modern web apps.
+          </span>
         </h1>
         <p>
-          I build products with <strong>MongoDB</strong>,{" "}
+          I build web applications with <strong>MongoDB</strong>,{" "}
           <strong>Express</strong>, <strong>React</strong>, and{" "}
-          <strong>Node.js</strong>. Passionate about performance, accessibility,
-          and delightful UX.
+          <strong>Node.js</strong>. I’m currently open to MERN-stack internship
+          opportunities in Pakistan and remotely.
         </p>
-        <div className="meta">
+        <div className="hero-meta">
           <span className="tag">Open to Internships</span>
           <span className="tag">Remote / On‑site</span>
           <span className="tag">Based in Pakistan</span>
         </div>
-        <div className="actions">
-          <a className="btn primary" href="#projects">
+        <div className="hero-actions">
+          <a className="hero-button hero-button--primary" href="#projects">
             View Projects
           </a>
-          <a className="btn ghost" href="#contact">
+          <a className="hero-button hero-button--ghost" href="#contact">
             Contact Me
-          </a>
-          <a
-            className="btn ghost"
-            href="/resume.pdf"
-            download
-            title="Download Resume"
-          >
-            📄 Resume
           </a>
         </div>
       </div>
       <div className="hero-visual">
-        <div
-          className="hero-blob "
-          style={{
-            padding: "0",
-            overflow: "hidden",
-            borderRadius: "50%",
-            border: "5px solid #58a6ff",
-          }}
-        >
+        <div className="hero-photo">
           <img src={myPhoto} alt="Ahmad Ali" />
         </div>
       </div>
