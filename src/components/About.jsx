@@ -25,9 +25,9 @@ const About = () => {
               color: "var(--text)",
             }}
           >
-            I’m <strong>Ahmad Ali</strong>, a full-stack web developer focused
-            on building responsive web applications with{" "}
-            <strong>React, Node.js, Express, and MongoDB</strong>. My portfolio
+            I’m <strong>Muhammad Ahmad,</strong> a full-stack web developer
+            focused on building responsive web applications with{" "}
+            <strong>React, Node.js, Express, and MongoDB.</strong>My portfolio
             includes rental management, student records, e-commerce, and REST
             API projects.
           </p>

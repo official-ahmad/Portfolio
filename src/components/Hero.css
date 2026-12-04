@@ -86,16 +86,12 @@
   background: transparent;
 }
 
-.hero-button:hover {
-  transform: translateY(-1px);
-}
-
 .hero-button--primary:hover,
 .hero-button--ghost:hover {
   color: #fff;
   background: transparent;
   border-color: #fff;
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
 }
 
 .hero-photo {

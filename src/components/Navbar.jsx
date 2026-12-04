@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import ThemeSwitch from "./ThemeSwitch";
-import myPhoto from "../assets/image.png";
+// import myPhoto from "../assets/image.png";
+import myPhoto from "/logo.jpg";
 import "./Navbar.css";
 
 const NAV_LINKS = [
@@ -24,7 +25,7 @@ const Navbar = ({ isLight, setIsLight, activeSection }) => {
           <div className="navbar-logo">
             <img src={myPhoto} alt="Ahmad Ali" />
           </div>
-          <strong>Ahmad Ali</strong>
+          <strong>Muhammad Ahmad.</strong>
         </div>
 
         <nav>

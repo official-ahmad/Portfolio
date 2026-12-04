@@ -88,6 +88,12 @@
   display: block;
 }
 
+.skills-logo-image {
+  width: 68px;
+  max-height: 56px;
+  object-fit: contain;
+}
+
 .skills-name {
   color: #e4e4e7;
   font-size: 13px;
